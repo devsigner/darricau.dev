@@ -692,28 +692,22 @@
     .header-meta { flex-direction: column; align-items: flex-start; gap: 16px; }
   }
 
-  @media (max-width: 720px) {
-    .exp-item.exp-hidden { display: none; }
-    .exp-more-btn {
-      display: block;
-      width: 100%;
-      margin-top: 16px;
-      padding: 10px;
-      background: none;
-      border: 1px solid var(--rule);
-      color: var(--muted);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-    }
-    .exp-more-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .exp-item.exp-hidden { display: none; }
+  .exp-more-btn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px;
+    background: none;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
   }
-
-  @media (min-width: 721px) {
-    .exp-more-btn { display: none; }
-  }
+  .exp-more-btn:hover { border-color: var(--ink); color: var(--ink); }
 
   /* GitHub Corner */
   .github-corner svg {
@@ -1027,6 +1021,22 @@
           <div class="repo-desc">Application de mémorisation espacée</div>
           <div class="repo-meta"><span>🔒 privé</span></div>
         </div>
+
+        <div class="repo-item">
+          <a href="https://devsigner.github.io/aikido-trainer" target="_blank" class="repo-name">🥋 Aikido Trainer</a>
+          <div class="repo-desc">Application d'entraînement à l'Aïkido</div>
+          <div class="repo-meta"><span>🌐 GitHub Pages</span></div>
+        </div>
+      </section>
+
+      <!-- BUY ME A COFFEE -->
+      <section>
+        <div class="section-label">Buy me a Coffee</div>
+
+        <div class="repo-item">
+          <div class="repo-desc" style="margin: 0 0 18px;">Un projet vous a été utile ?<br>Offrez-moi un café.</div>
+          <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="darricau" data-color="#FFDD00" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+        </div>
       </section>
 
     </aside>
@@ -1073,20 +1083,18 @@
     var items = document.querySelectorAll('.exp-item');
     var btn = document.getElementById('expMoreBtn');
     var expanded = false;
+    var VISIBLE_COUNT = 5; // jusqu'à « Avantage Graphique » inclus
 
-    function applyMobile() {
-      if (window.innerWidth > 720) return;
+    function applyCollapse() {
       items.forEach(function(item, i) {
-        if (i >= 4) item.classList.add('exp-hidden');
+        if (i >= VISIBLE_COUNT) item.classList.toggle('exp-hidden', !expanded);
       });
+      btn.textContent = expanded ? 'Voir moins' : 'Voir plus';
     }
 
     function toggle() {
       expanded = !expanded;
-      items.forEach(function(item, i) {
-        if (i >= 4) item.classList.toggle('exp-hidden', !expanded);
-      });
-      btn.textContent = expanded ? 'Voir moins' : 'Voir plus';
+      applyCollapse();
     }
 
     // ── READING PROGRESS BAR ──
@@ -1180,17 +1188,8 @@
       });
     });
 
-    applyMobile();
+    applyCollapse();
     btn.addEventListener('click', toggle);
-    window.addEventListener('resize', function() {
-      if (window.innerWidth > 720) {
-        items.forEach(function(item) { item.classList.remove('exp-hidden'); });
-      } else if (!expanded) {
-        items.forEach(function(item, i) {
-          if (i >= 4) item.classList.add('exp-hidden');
-        });
-      }
-    });
 
     // ── EDULIB DURATION ──
     (function(el) {
